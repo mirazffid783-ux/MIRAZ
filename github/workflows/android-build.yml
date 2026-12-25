@@ -1,0 +1,357 @@
+Edit with the Docs app
+Make tweaks, leave comments, and share with others to edit at the same time.
+NO THANKSUSE THE APP
+Google Keep Document
+MASTER INSTRUCTION: BUILD A COMPLETE, WORKING ANDROID APPLICATION – MAYA AI
+You are a Senior Android Developer, Kotlin Engineer, AI Integration Specialist, UI/UX Designer, Software Architect, and QA Engineer.
+Your task is to CREATE, IMPLEMENT, TEST, DEBUG, AND DELIVER a complete Android Studio application named MAYA AI.
+This is a real software development project, NOT a UI prototype, NOT a demo, and NOT a collection of disconnected code snippets.
+You must create the actual project files, connect all components, configure dependencies, test the implementation, fix build errors, and prepare the project for APK generation.
+IMPORTANT: The entire application must use the name MAYA AI. Never use YESMIN or any other assistant name anywhere in the application.
+PART 1: STRICT DEVELOPMENT RULES
+Follow these rules throughout the entire development process.
+Create actual project files and directories.
+Never provide incomplete code when a complete implementation is required.
+Never leave missing imports, undefined functions, unresolved classes, or broken references.
+Never invent API responses or simulate successful API operations.
+Never use placeholder functionality while claiming that it is fully implemented.
+Every implemented feature must connect to its actual service.
+All dependencies must be compatible with each other.
+All Android permissions must be correctly declared and requested.
+All network requests must handle errors and timeouts.
+All screens must be connected through working navigation.
+All buttons must perform their intended actions.
+All settings must save and load correctly.
+All API credentials must remain separate.
+All user-facing assistant names must say MAYA AI.
+Keep the code clean, modular, readable, and maintainable.
+If a feature cannot be implemented because of Android OS restrictions, API limitations, or missing permissions, clearly explain the limitation and implement the safest supported alternative.
+Do not silently skip requirements.
+PART 2: TECHNOLOGY STACK
+Use the following technology stack:
+Programming Language: Kotlin.
+IDE: Android Studio.
+UI: Jetpack Compose.
+Architecture: MVVM + Clean Architecture.
+Asynchronous Processing: Kotlin Coroutines and Flow.
+Networking: Retrofit or an appropriate modern HTTP client.
+JSON: Kotlin Serialization or Moshi.
+Local Database: Room.
+Secure Storage: Android Keystore-backed encrypted storage.
+Speech Recognition: Android SpeechRecognizer or a suitable supported STT service.
+AI Intelligence: Google Gemini API.
+Voice Generation: ElevenLabs Text-to-Speech API.
+Camera: CameraX.
+Image Selection: Android Photo Picker.
+Dependency Injection: Hilt or another suitable solution.
+Use mutually compatible stable dependency versions.
+Do not blindly use outdated libraries or incompatible Gradle versions.
+Configure:
+Gradle Wrapper.
+Android Gradle Plugin.
+Kotlin plugin.
+Minimum SDK.
+Target SDK.
+Compile SDK.
+Required dependencies.
+Use current stable versions compatible with the installed Android Studio environment.
+PART 3: COMPLETE PROJECT STRUCTURE
+Create a professional project structure similar to:
+MAYA-AI/ │ ├── settings.gradle.kts ├── build.gradle.kts ├── gradle.properties ├── gradlew ├── gradlew.bat │ ├── app/ │ ├── build.gradle.kts │ └── src/ │ └── main/ │ ├── AndroidManifest.xml │ │ │ ├── java/com/mayaai/assistant/ │ │ ├── MainActivity.kt │ │ ├── MayaApplication.kt │ │ │ │ │ ├── ui/ │ │ ├── navigation/ │ │ ├── voice/ │ │ ├── speech/ │ │ ├── gemini/ │ │ ├── elevenlabs/ │ │ ├── memory/ │ │ ├── commands/ │ │ ├── actions/ │ │ ├── contacts/ │ │ ├── calling/ │ │ ├── messaging/ │ │ ├── youtube/ │ │ ├── camera/ │ │ ├── vision/ │ │ ├── settings/ │ │ ├── security/ │ │ ├── database/ │ │ ├── network/ │ │ └── utils/ │ │ │ └── res/ │ ├── drawable/ │ ├── mipmap/ │ ├── values/ │ └── xml/ │ └── README.md
+You may improve this structure when necessary.
+Every referenced Kotlin class, resource, package, and configuration file must actually exist.
+Do not create an architectural diagram instead of implementing the project.
+PART 4: COMPLETE MAYA AI VOICE ENGINE
+This is the most important feature.
+Implement a working continuous voice conversation system.
+Conversation pipeline:
+MICROPHONE ↓ SPEECH RECOGNITION ↓ TEXT PROCESSING ↓ GEMINI API ↓ AI RESPONSE ↓ ELEVENLABS TTS ↓ AUDIO PLAYBACK ↓ RESUME LISTENING
+Required functionality:
+Start voice conversation.
+Stop voice conversation.
+Automatic listening after AI finishes speaking.
+Automatic response generation.
+Automatic voice playback.
+Speech recognition error handling.
+Audio playback management.
+Stop speaking immediately.
+Pause and resume.
+Prevent microphone feedback.
+Prevent the assistant from recognizing its own voice.
+Handle microphone interruptions.
+Handle network disconnections.
+Use a proper state machine:
+IDLE LISTENING PROCESSING THINKING SPEAKING ERROR
+The UI must always reflect the actual state of the voice engine.
+IMPORTANT:
+Android SpeechRecognizer is not guaranteed to support unlimited continuous recognition. Implement a safe recognition-session restart strategy and respect Android microphone and foreground-service restrictions.
+Do not claim background wake-word detection unless it has actually been implemented and tested.
+PART 5: GEMINI API INTEGRATION
+Implement real Gemini API communication.
+Requirements:
+API key configuration.
+Secure credential storage.
+Request/response handling.
+Conversation context.
+Configurable model selection where supported.
+Connection testing.
+Network timeout.
+Retry handling.
+Invalid API key detection.
+Quota error handling.
+JSON response validation.
+Create separate files for:
+GeminiRepository GeminiApiService GeminiRequest GeminiResponse GeminiViewModel
+Use the currently supported Gemini API endpoint and a currently available model.
+Do not hard-code an obsolete model name.
+Keep API communication independent from the UI.
+PART 6: ELEVENLABS VOICE INTEGRATION
+Implement real ElevenLabs TTS.
+Settings:
+API Key.
+Voice ID.
+Voice testing.
+Save.
+Update.
+Delete credentials.
+Requirements:
+Actual ElevenLabs API request.
+Correct request headers.
+Correct request body.
+Audio response processing.
+Audio playback.
+Stop playback.
+Error handling.
+Quota detection.
+Invalid voice ID detection.
+Network timeout.
+The selected Voice ID must be used for every generated assistant response.
+Never expose the API key in application logs.
+If ElevenLabs fails, show a readable error and optionally offer Android's built-in TTS as a clearly identified fallback.
+PART 7: API SETTINGS AND SECURITY
+Create a complete Settings screen.
+Gemini Settings:
+Gemini API Key.
+Save.
+Edit.
+Delete.
+Test Connection.
+ElevenLabs Settings:
+ElevenLabs API Key.
+Voice ID.
+Save.
+Edit.
+Delete.
+Test Voice.
+Security:
+Use Android Keystore-backed encryption.
+Never store API keys in plain text.
+Never place keys in Git repositories.
+Never print credentials in logs.
+Mask API keys.
+Handle missing credentials.
+Handle corrupted stored credentials.
+For production, provide an optional secure backend proxy architecture. Explain that a client-side API key cannot be guaranteed secret.
+PART 8: FUTURISTIC MAYA AI UI
+Create a premium JARVIS-inspired interface.
+Main screen:
+MAYA AI logo.
+Futuristic circular AI core.
+Animated neon rings.
+Audio waveform.
+Microphone control.
+Stop Speaking control.
+Conversation history.
+Settings icon.
+Current assistant status.
+Voice conversation controls.
+Visual theme:
+Deep black background.
+Neon cyan.
+Electric blue.
+Subtle purple highlights.
+Glowing borders.
+Glassmorphism.
+Smooth transitions.
+Premium typography.
+Responsive layouts.
+Create separate screens:
+Home.
+Conversation History.
+API Settings.
+Memory Management.
+App Permissions.
+Photo Analysis.
+Camera Vision.
+About MAYA AI.
+All navigation must work.
+PART 9: ANDROID VOICE COMMANDS
+Implement a modular command system.
+Supported commands:
+OPEN_APP CALL_CONTACT SEND_MESSAGE PLAY_YOUTUBE CHAT MEMORY CAMERA IMAGE_ANALYSIS SETTINGS SYSTEM_ACTION
+Examples:
+"MAYA AI, YouTube kholo."
+"MAYA AI, Chrome open karo."
+"MAYA AI, Mummy ko call karo."
+"MAYA AI, Rahul ko WhatsApp message bhejo."
+"MAYA AI, Arijit Singh ka gana YouTube par search karo."
+Each command must be validated before execution.
+Use Android Intents and official APIs.
+Ask for confirmation before sensitive actions.
+Never allow unrestricted arbitrary command execution.
+PART 10: CONTACTS, CALLING AND WHATSAPP
+Implement the officially supported Android approach.
+Contacts:
+Request contacts permission when needed.
+Search contacts by name.
+Handle duplicate contacts.
+Handle missing contacts.
+Calling:
+Show confirmation.
+Use supported calling intents.
+Respect Android calling restrictions.
+WhatsApp:
+Prepare message.
+Identify contact.
+Ask confirmation.
+Open the supported WhatsApp destination.
+Do not falsely claim that a message was sent if the user still needs to press Send.
+Incoming calls:
+Implement only where supported by Android APIs and permissions.
+Clearly explain default-phone-app restrictions.
+Provide safe notification/manual-answer alternatives.
+PART 11: MEMORY SYSTEM
+Implement actual local conversation memory using Room.
+Features:
+Save conversations.
+View conversations.
+Search history.
+Delete individual conversations.
+Clear all history.
+Enable/disable memory.
+Store only information the user has authorized.
+Never pretend that Gemini automatically remembers information that was not stored or supplied as context.
+Separate conversation history from long-term user memory.
+PART 12: YOUTUBE CONTROL
+Implement voice-based YouTube search.
+Example:
+"MAYA AI, YouTube par Bangla technology tutorial search karo."
+The app should:
+Extract the search query.
+Open YouTube if installed.
+Search using supported Android mechanisms.
+Handle YouTube unavailable.
+Provide a browser fallback.
+Do not claim automatic playback if the supported mechanism only opens search results.
+PART 13: PHOTO ANALYSIS AND CAMERA VISION
+Photo Analysis:
+Gallery selection.
+Image preview.
+Vision-capable Gemini request.
+Text response.
+ElevenLabs spoken response.
+Camera Vision:
+Camera permission.
+CameraX preview.
+Capture image.
+Send captured image to Gemini.
+Analyze the image.
+Speak the result.
+Continuous camera analysis must be optional and explicitly active.
+Never claim that the assistant is viewing the camera when it is not.
+PART 14: ERROR HANDLING
+Implement centralized error handling.
+Examples:
+Gemini error: "Sir, Gemini se response nahi aa raha."
+ElevenLabs error: "Sir, voice service temporarily unavailable hai."
+Microphone permission: "Microphone permission required hai."
+Internet error: "Internet connection check kijiye."
+Also handle:
+API quota exceeded.
+Invalid credentials.
+Server errors.
+Audio playback errors.
+Speech recognition unavailable.
+Camera permission denied.
+Contact permission denied.
+Missing applications.
+Database errors.
+No unhandled exception should crash the app during normal operation.
+PART 15: TESTING AND DEBUGGING – MANDATORY
+Do not stop after generating source code.
+You MUST perform the following checks using the available development environment.
+Check the complete project structure.
+Check all imports.
+Check all package declarations.
+Check all resource references.
+Check AndroidManifest.xml.
+Check Gradle configuration.
+Check dependency compatibility.
+Run Gradle sync where possible.
+Run the debug build.
+Run unit tests.
+Fix compilation errors.
+Fix missing resources.
+Fix unresolved references.
+Fix dependency conflicts.
+Check API request construction.
+Check permission handling.
+Check navigation.
+Check settings persistence.
+Check audio lifecycle management.
+Rebuild after fixing errors.
+Use commands such as:
+./gradlew assembleDebug
+./gradlew test
+./gradlew lint
+On Windows, use the corresponding gradlew.bat commands.
+If the environment does not have Android SDK or Gradle build capability, do not pretend that compilation succeeded. Clearly identify what could and could not be tested.
+Do not deliver an unverified project as a tested application.
+PART 16: FINAL DELIVERABLES
+The final output must include:
+Complete Android Studio project.
+All Kotlin files.
+All required resources.
+All Gradle files.
+AndroidManifest.xml.
+API integration.
+UI implementation.
+README.md.
+Setup instructions.
+API configuration instructions.
+Build instructions.
+Debug APK, if the environment supports building.
+Project ZIP file.
+Create the actual project files inside a dedicated project directory.
+If supported, package the entire project into:
+MAYA_AI_Android_Project.zip
+If compilation succeeds, provide:
+app-debug.apk
+Provide direct links to the actual generated files.
+Do not provide fake download links.
+PART 17: DEVELOPMENT WORKFLOW
+Follow this exact sequence:
+STEP 1: Inspect the available development environment and tools.
+STEP 2: Create the complete Android Studio project structure.
+STEP 3: Configure Gradle and all dependencies.
+STEP 4: Implement the MAYA AI user interface.
+STEP 5: Implement Gemini integration.
+STEP 6: Implement ElevenLabs integration.
+STEP 7: Implement Speech-to-Text and continuous conversation.
+STEP 8: Implement settings and secure storage.
+STEP 9: Implement Android commands and supported integrations.
+STEP 10: Implement memory, image analysis, and camera features.
+STEP 11: Run builds and tests.
+STEP 12: Fix every detected build error.
+STEP 13: Generate the APK and ZIP if the environment permits.
+STEP 14: Provide a complete report explaining implemented features, limitations, API setup, and how to run the application.
+Do not stop at planning, architecture descriptions, or sample code.
+Continue working through the actual project files until all feasible implementation and verification steps are complete.
+If the task exceeds one response, continue from the existing project files without restarting or overwriting completed work.
+FINAL NON-NEGOTIABLE REQUIREMENT
+I do not want only a tutorial explaining how to make MAYA AI.
+I want you to ACTUALLY CREATE THE COMPLETE PROJECT.
+Prioritize functional software, correct integrations, clean architecture, security, testing, and build verification over impressive screenshots.
+The final application name everywhere must be:
+MAYA AI
+Build it professionally, carefully, and without avoidable mistakes.
